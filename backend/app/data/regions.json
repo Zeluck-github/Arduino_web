@@ -1,0 +1,15 @@
+[
+  {"id": 1, "name": "Île-de-France", "coil": 0},
+  {"id": 2, "name": "Normandie", "coil": 1},
+  {"id": 3, "name": "Hauts-de-France", "coil": 2},
+  {"id": 4, "name": "Grand Est", "coil": 3},
+  {"id": 5, "name": "Bretagne", "coil": 4},
+  {"id": 6, "name": "Pays de la Loire", "coil": 5},
+  {"id": 7, "name": "Centre-Val de Loire", "coil": 6},
+  {"id": 8, "name": "Bourgogne-Franche-Comté", "coil": 7},
+  {"id": 9, "name": "Nouvelle-Aquitaine", "coil": 8},
+  {"id": 10, "name": "Auvergne-Rhône-Alpes", "coil": 9},
+  {"id": 11, "name": "Occitanie", "coil": 10},
+  {"id": 12, "name": "Provence-Alpes-Côte d'Azur", "coil": 11},
+  {"id": 13, "name": "Corse", "coil": 12}
+]

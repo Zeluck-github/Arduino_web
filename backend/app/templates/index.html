@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carte interactive des régions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="page-header">
+        <div class="title-group">
+          <h1>Carte lumineuse des régions françaises</h1>
+          <p>
+            Cliquez sur une région pour allumer ou éteindre la LED correspondante
+            via le contrôleur Modbus de votre Arduino.
+          </p>
+        </div>
+        <div class="status-group" id="connection-status" aria-live="polite">
+          <span class="status-dot status-dot--warning"></span>
+          <span>Initialisation...</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="card map-card" aria-labelledby="map-title">
+          <div class="card-header">
+            <h2 id="map-title">Carte physique</h2>
+          </div>
+          <div class="map-container">
+            <div id="map" class="static-map" role="img" aria-label="Carte de la France métropolitaine">
+              <img src="/static/img/map.png" alt="Carte stylisée des régions françaises" class="static-map__image" />
+            </div>
+            <div class="legend legend--floating">
+              <span class="legend-dot legend-dot--on"></span>
+              <span>LED allumée</span>
+              <span class="legend-dot"></span>
+              <span>LED éteinte</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card panel" aria-labelledby="panel-title">
+          <div class="card-header">
+            <h2 id="panel-title">Détail des régions</h2>
+            <p id="last-updated">Dernière mise à jour : —</p>
+          </div>
+          <div class="card-actions">
+            <button class="ghost-btn" id="refresh-btn" type="button">↻ Rafraîchir</button>
+            <button class="ghost-btn bulk-btn bulk-btn--on" id="all-on-btn" type="button">Tout allumer</button>
+            <button class="ghost-btn bulk-btn bulk-btn--off" id="all-off-btn" type="button">Tout éteindre</button>
+          </div>
+          <ul id="region-list" class="region-list" aria-live="polite"></ul>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <p>
+          Projet Modbus • Personnalisez l'adresse IP et les affectations de coils dans
+          <code>backend/app/data/regions.json</code>.
+        </p>
+      </footer>
+    </div>
+
+    <script id="app-data" type="application/json">
+      {{ {"pollInterval": poll_interval, "regions": regions} | tojson | safe }}
+    </script>
+    <script type="module" src="/static/js/app.js"></script>
+  </body>
+</html>
